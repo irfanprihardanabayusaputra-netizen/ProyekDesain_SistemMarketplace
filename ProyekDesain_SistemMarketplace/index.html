@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+    <head>
+        <title>PasarKita - Kelola Marketplace</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+        <header>
+        <!-- Navbar-->
+        <nav class="navbar navbar-expand-sm navbar-light bg-warning">
+            <div class="container">
+                <a class="navbar-brand" href="#beranda">PasarKita</a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapsibleNavId"
+                    aria-controls="collapsibleNavId"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="collapsibleNavId">
+                    <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#daftar">Data produk</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pelanggan">Pelanggan</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a
+                                class="nav-link dropdown-toggle"
+                                href="#"
+                                id="dropdownId"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >Lainnya</a>
+
+                            <div class="dropdown-menu" aria-labelledby="dropdownId">
+                                <a class="dropdown-item" href="#transaksi">Transaksi</a>
+                                <a class="dropdown-item" href="#laporan">Laporan</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <form id="globalSearchForm" class="d-flex my-2 my-lg-0" role="search">
+                        <input id="globalSearch" class="form-control me-sm-2" type="search" placeholder="Cari produk atau pelanggan" aria-label="Cari produk atau pelanggan" />
+                        <button class="btn btn-outline-dark my-2 my-sm-0" type="submit">
+                            Cari
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        </header>
+        <main>
+            <div class="container mt-3" aria-live="polite">
+                <div id="appNotice" class="alert d-none" role="status"></div>
+            </div>
+            <!-- Jumbotron -->
+            <div id="beranda" class="container-fluid px-4">
+                <div class="p-5 mb-4 bg-light rounded-3">
+                    <div class="container-fluid py-5 text-center">
+                        <h1 class="display-5 fw-bold">Selamat Datang di PasarKita</h1>
+
+                        <p class="fs-4 mx-auto">
+                            Kelola produk, pelanggan, dan transaksi marketplace dengan mudah.
+                        </p>
+
+                        <a href="#produk" class="btn btn-warning btn-lg">
+                            Lihat produk
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+    <div class="container">
+    <div class="row">
+                <h4 class="fw-bold mb-4 text-dark">Ringkasan Dashboard</h4>
+                <!-- Card 1 -->
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="row g-0">
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Produk</h5>
+                                    <h1 id="totalProduk" class="card-text">0</h1>
+                                    <p class="card-text">
+                                        <small class="text-body-secondary">Produk tersedia</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Pelanggan</h5>
+                            <h1 id="totalPelanggan" class="card-text">0</h1>
+                            <p class="card-text">
+                                <small class="text-body-secondary">Pelanggan terdaftar</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Transaksi</h5>
+                            <h1 class="card-text">4</h1>
+                            <p class="card-text">
+                                <small class="text-body-secondary">Transaksi berhasil</small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Card Produk -->
+        <div id="produk" class="container my-4">
+        <div class="row">
+        <h4 class="fw-bold mb-4 text-dark">Produk terbaru </h4>
+        <!-- Produk 1 -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="ratio ratio-4x3">
+                    <img src="img/image (1).png" class="card-img-top" style="object-fit: cover;" alt="Puma Speedcat">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Puma Speedcat</h5>
+                    <p class="card-text">Fashion</p>
+                    <button type="button" class="btn btn-warning" data-featured-product="Puma Speedcat" data-featured-category="Fashion">Detail produk</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="ratio ratio-4x3">
+                    <img src="img/jam.png" class="card-img-top" style="object-fit: cover;" alt="Jam Rolex">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Jam Rolex</h5>
+                    <p class="card-text">Aksesoris</p>
+                    <button type="button" class="btn btn-warning" data-featured-product="Jam Rolex" data-featured-category="Aksesoris">Detail produk</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk 3 -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="ratio ratio-4x3">
+                    <img src="img/airpods.png" class="card-img-top" style="object-fit: cover;" alt="Airpods">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Airpods</h5>
+                    <p class="card-text">Elektronik</p>
+                    <button type="button" class="btn btn-warning" data-featured-product="Airpods" data-featured-category="Elektronik">Detail produk</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+        <!-- Daftar Produk -->
+        <div id="daftar" class="container py-4">
+            <h3 class="fw-bold mb-4">Data Produk</h3>
+            <div class="row g-4">
+
+                <!-- Tambah Produk -->
+                <div class="col-md-5">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0">Tambah Produk</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <form id="productForm">
+                                <input id="productId" type="hidden">
+                                <div class="mb-3">
+                                    <label for="productName" class="form-label">Nama Produk</label>
+                                    <input id="productName" type="text" class="form-control"
+                                        placeholder="Masukkan nama produk" maxlength="100" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="productCategory" class="form-label">Kategori</label>
+                                    <select id="productCategory" class="form-select" required>
+                                        <option value="" selected disabled>Pilih kategori</option>
+                                        <option>Fashion</option>
+                                        <option>Elektronik</option>
+                                        <option>Makanan</option>
+                                        <option>Olahraga</option>
+                                        <option>Lainnya</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="productPrice" class="form-label">Harga Produk</label>
+                                    <input id="productPrice" type="number" class="form-control"
+                                        placeholder="Masukkan harga" min="1" step="1" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="productStock" class="form-label">Stok Produk</label>
+                                    <input id="productStock" type="number" class="form-control"
+                                        placeholder="Masukkan jumlah stok" min="0" step="1" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="productDescription" class="form-label">Deskripsi Produk</label>
+                                    <textarea id="productDescription" class="form-control" rows="3"
+                                        placeholder="Masukkan deskripsi produk" maxlength="500"></textarea>
+                                </div>
+
+                                <button id="productSubmit" type="submit" class="btn btn-warning w-100">
+                                    Tambah Produk
+                                </button>
+                                <button id="productCancelEdit" type="button" class="btn btn-outline-secondary w-100 mt-2 d-none">
+                                    Batal Edit
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Produk -->
+                <div class="col-md-7">
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0">Daftar Produk</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label for="productSearch" class="form-label">Cari atau filter produk</label>
+                                <input id="productSearch" type="search" class="form-control" placeholder="Nama atau kategori produk">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Produk</th>
+                                            <th>Kategori</th>
+                                            <th>Harga</th>
+                                            <th>Stok</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="productRows"></tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Data Pelanggan -->
+        <div id="pelanggan" class="container py-4">
+
+            <h3 class="fw-bold mb-4">Data Pelanggan</h3>
+
+            <div class="row g-4">
+
+                <!-- TambahPelanggan -->
+                <div class="col-md-5">
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0">Tambah Pelanggan</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <form id="customerForm">
+                                <input id="customerId" type="hidden">
+                                <div class="mb-3">
+                                    <label for="customerName" class="form-label">Nama Pelanggan</label>
+                                    <input id="customerName" type="text" class="form-control"
+                                        placeholder="Masukkan nama pelanggan" maxlength="100" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="customerEmail" class="form-label">Email</label>
+                                    <input id="customerEmail" type="email" class="form-control"
+                                        placeholder="Masukkan email" maxlength="150" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="customerPhone" class="form-label">Nomor Telepon</label>
+                                    <input id="customerPhone" type="tel" class="form-control"
+                                        placeholder="Masukkan nomor telepon" pattern="[0-9]{8,20}" maxlength="20" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="customerAddress" class="form-label">Alamat</label>
+                                    <textarea id="customerAddress" class="form-control" rows="3"
+                                        placeholder="Masukkan alamat pelanggan" maxlength="300" required></textarea>
+                                </div>
+
+                                <button id="customerSubmit" type="submit" class="btn btn-warning w-100">
+                                    Tambah Pelanggan
+                                </button>
+                                <button id="customerCancelEdit" type="button" class="btn btn-outline-secondary w-100 mt-2 d-none">
+                                    Batal Edit
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Pelanggan -->
+                <div class="col-md-7">
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0">Daftar Pelanggan</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label for="customerSearch" class="form-label">Cari pelanggan</label>
+                                <input id="customerSearch" type="search" class="form-control" placeholder="Nama, email, atau telepon">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Nama</th>
+                                            <th>Email</th>
+                                            <th>Telepon</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="customerRows"></tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Data Transaksi -->
+        <div id="transaksi" class="container py-4">
+
+            <h3 class="fw-bold mb-4">Data Transaksi</h3>
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Daftar Transaksi</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>No</th>
+                                    <th>ID Transaksi</th>
+                                    <th>Nama Pelanggan</th>
+                                    <th>Tanggal</th>
+                                    <th>Total Harga</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>TRX001</td>
+                                    <td>Andi Saputra</td>
+                                    <td>24/12/2026</td>
+                                    <td>Rp1.200.000</td>
+                                    <td>
+                                        <span class="badge bg-success">Selesai</span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-primary" data-transaction-detail data-id="TRX001" data-customer="Andi Saputra" data-date="24/12/2026" data-total="1200000" data-status="Selesai">Detail</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>TRX002</td>
+                                    <td>Budi Santoso</td>
+                                    <td>24/12/2026</td>
+                                    <td>Rp950.000</td>
+                                    <td>
+                                        <span class="badge bg-warning text-dark">Diproses</span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-primary" data-transaction-detail data-id="TRX002" data-customer="Budi Santoso" data-date="24/12/2026" data-total="950000" data-status="Diproses">Detail</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>3</td>
+                                    <td>TRX003</td>
+                                    <td>Citra Amelia</td>
+                                    <td>23/12/2026</td>
+                                    <td>Rp750.000</td>
+                                    <td>
+                                        <span class="badge bg-danger">Dibatalkan</span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-primary" data-transaction-detail data-id="TRX003" data-customer="Citra Amelia" data-date="23/12/2026" data-total="750000" data-status="Dibatalkan">Detail</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>4</td>
+                                    <td>TRX004</td>
+                                    <td>Doni Pratama</td>
+                                    <td>23/12/2026</td>
+                                    <td>Rp2.500.000</td>
+                                    <td>
+                                        <span class="badge bg-success">Selesai</span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-primary" data-transaction-detail data-id="TRX004" data-customer="Doni Pratama" data-date="23/12/2026" data-total="2500000" data-status="Selesai">Detail</button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Halaman Laporan -->
+        <div id="laporan" class="container py-4">
+
+            <h3 class="fw-bold mb-4">Laporan Penjualan</h3>
+
+            <!-- Ringkasan Laporan -->
+            <div class="row g-4 mb-4">
+
+                <!-- Total Penjualan -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-1">
+                        <div class="card-body">
+                            <h6 class="text-body-secondary">Total Penjualan</h6>
+                            <h3 class="fw-bold text-success">Rp5.400.000</h3>
+                            <small class="text-body-secondary">Total seluruh penjualan</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaksi Selesai -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-1">
+                        <div class="card-body">
+                            <h6 class="text-body-secondary">Transaksi Selesai</h6>
+                            <h3 class="fw-bold text-success">25</h3>
+                            <small class="text-body-secondary">Transaksi berhasil</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaksi Diproses -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-1">
+                        <div class="card-body">
+                            <h6 class="text-body-secondary">Transaksi Diproses</h6>
+                            <h3 class="fw-bold text-warning">8</h3>
+                            <small class="text-body-secondary">Menunggu penyelesaian</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tabel Ringkasan Penjualan -->
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Ringkasan Penjualan</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tanggal</th>
+                                    <th>Jumlah Transaksi</th>
+                                    <th>Produk Terjual</th>
+                                    <th>Total Penjualan</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>24/12/2026</td>
+                                    <td>10</td>
+                                    <td>15</td>
+                                    <td>Rp2.500.000</td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>23/12/2026</td>
+                                    <td>8</td>
+                                    <td>12</td>
+                                    <td>Rp1.800.000</td>
+                                </tr>
+
+                                <tr>
+                                    <td>3</td>
+                                    <td>22/12/2026</td>
+                                    <td>7</td>
+                                    <td>10</td>
+                                    <td>Rp1.100.000</td>
+                                </tr>
+
+                            </tbody>
+
+                            <tfoot class="table-light">
+                                <tr>
+                                    <th colspan="2">Total</th>
+                                    <th>25</th>
+                                    <th>37</th>
+                                    <th>Rp5.400.000</th>
+                                </tr>
+                            </tfoot>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        </main>
+        <footer class="bg-dark text-white mt-5">
+            <div class="container py-4">
+
+                <div class="row">
+
+                    <!-- Tentang -->
+                    <div class="col-md-6 mb-3">
+                        <h4 class="fw-bold text-warning">PasarKita</h4>
+                        <p class="text-white-50">
+                            PasarKita merupakan platform marketplace
+                            untuk memudahkan pengelolaan produk,
+                            pelanggan, dan transaksi.
+                        </p>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="col-md-3 mb-3">
+                        <h5 class="fw-bold">Menu</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <a href="#beranda" class="text-white-50 text-decoration-none">Beranda</a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#produk" class="text-white-50 text-decoration-none">Data Produk</a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#pelanggan" class="text-white-50 text-decoration-none">Data Pelanggan</a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#transaksi" class="text-white-50 text-decoration-none">Transaksi</a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#laporan" class="text-white-50 text-decoration-none">Laporan</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Informasi -->
+                    <div class="col-md-3 mb-3">
+                        <h5 class="fw-bold">Informasi</h5>
+                        <p class="text-white-50 mb-2">
+                            Marketplace sederhana untuk semua kebutuhan.
+                        </p>
+                        <p class="text-white-50">
+                            Email: info@pasarkita.com
+                        </p>
+                    </div>
+
+                </div>
+
+                <hr class="border-secondary">
+
+                <!-- Copyright -->
+                <div class="text-center text-white-50">
+                    <small>
+                        &copy; 2026 PasarKita. All Rights Reserved.
+                    </small>
+                </div>
+
+            </div>
+        </footer>
+        <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalTitle" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="detailModalTitle">Detail</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div id="detailModalBody" class="modal-body"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Bootstrap JavaScript -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            (() => {
+                const storageKey = "pasarkita-data-v1";
+                const defaultProducts = [ 
+                    { id: "product-1", name: "Puma Speedcat", category: "Fashion", price: 1200000, stock: 15, description: "Sepatu Puma Speedcat." },
+                    { id: "product-2", name: "Nike Air Max", category: "Fashion", price: 950000, stock: 20, description: "Sepatu Nike Air Max." },
+                    { id: "product-3", name: "Headphone JBL", category: "Elektronik", price: 750000, stock: 10, description: "Headphone JBL." }
+                ];
+                const defaultCustomers = [
+                    { id: "customer-1", name: "Andi Saputra", email: "andi@gmail.com", phone: "081234567890", address: "Jakarta" },
+                    { id: "customer-2", name: "Budi Santoso", email: "budi@gmail.com", phone: "082345678901", address: "Bandung" },
+                    { id: "customer-3", name: "Citra Amelia", email: "citra@gmail.com", phone: "083456789012", address: "Surabaya" }
+                ];
+                const notice = document.getElementById("appNotice");
+                const productForm = document.getElementById("productForm");
+                const customerForm = document.getElementById("customerForm");
+                const detailModal = new bootstrap.Modal(document.getElementById("detailModal"));
+                let products = defaultProducts;
+                let customers = defaultCustomers;
+
+                function showNotice(message, type = "success") {
+                    notice.textContent = message;
+                    notice.className = `alert alert-${type}`;
+                }
+
+                function loadData() {
+                    try {
+                        const saved = localStorage.getItem(storageKey);
+                        if (!saved) return;
+
+                        const data = JSON.parse(saved);
+                        const validProduct = (item) => item && typeof item.id === "string"
+                            && typeof item.name === "string" && typeof item.category === "string"
+                            && Number.isFinite(item.price) && Number.isFinite(item.stock);
+                        const validCustomer = (item) => item && typeof item.id === "string"
+                            && typeof item.name === "string" && typeof item.email === "string"
+                            && typeof item.phone === "string" && typeof item.address === "string";
+                        if (!data || !Array.isArray(data.products) || !Array.isArray(data.customers)
+                            || !data.products.every(validProduct) || !data.customers.every(validCustomer)) {
+                            throw new Error("Format data PasarKita tidak sesuai.");
+                        }
+
+                        products = data.products;
+                        customers = data.customers;
+                    } catch (error) {
+                        console.error("Gagal memuat data PasarKita:", error);
+                        showNotice("Data tersimpan tidak dapat dibaca. Data contoh ditampilkan; perubahan baru tetap dapat dilakukan.", "warning");
+                    }
+                }
+
+                function saveData() {
+                    try {
+                        localStorage.setItem(storageKey, JSON.stringify({ products, customers }));
+                    } catch (error) {
+                        console.error("Gagal menyimpan data PasarKita:", error);
+                        showNotice("Perubahan hanya tersimpan sementara di halaman ini karena penyimpanan browser gagal.", "warning");
+                    }
+                }
+
+                function escapeHtml(value) {
+                    return String(value).replace(/[&<>"']/g, (character) => ({
+                        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+                    })[character]);
+                }
+
+                function formatRupiah(value) {
+                    return new Intl.NumberFormat("id-ID", {
+                        style: "currency",
+                        currency: "IDR",
+                        maximumFractionDigits: 0
+                    }).format(value);
+                }
+
+                function renderProducts() {
+                    const query = document.getElementById("productSearch").value.trim().toLocaleLowerCase("id");
+                    const filtered = products.filter((product) =>
+                        `${product.name} ${product.category}`.toLocaleLowerCase("id").includes(query)
+                    );
+                    document.getElementById("productRows").innerHTML = filtered.length
+                        ? filtered.map((product, index) => `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${escapeHtml(product.name)}</td>
+                                <td>${escapeHtml(product.category)}</td>
+                                <td>${formatRupiah(product.price)}</td>
+                                <td>${product.stock}</td>
+                                <td class="text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-info" data-action="detail" data-id="${escapeHtml(product.id)}">Detail</button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-action="edit" data-id="${escapeHtml(product.id)}">Edit</button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${escapeHtml(product.id)}">Hapus</button>
+                                </td>
+                            </tr>`).join("")
+                        : '<tr><td colspan="6" class="text-center text-body-secondary">Produk tidak ditemukan.</td></tr>';
+                    document.getElementById("totalProduk").textContent = products.length;
+                }
+
+                function renderCustomers() {
+                    const query = document.getElementById("customerSearch").value.trim().toLocaleLowerCase("id");
+                    const filtered = customers.filter((customer) =>
+                        `${customer.name} ${customer.email} ${customer.phone}`.toLocaleLowerCase("id").includes(query)
+                    );
+                    document.getElementById("customerRows").innerHTML = filtered.length
+                        ? filtered.map((customer, index) => `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${escapeHtml(customer.name)}</td>
+                                <td>${escapeHtml(customer.email)}</td>
+                                <td>${escapeHtml(customer.phone)}</td>
+                                <td class="text-nowrap">
+                                    <button type="button" class="btn btn-sm btn-info" data-action="detail" data-id="${escapeHtml(customer.id)}">Detail</button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-action="edit" data-id="${escapeHtml(customer.id)}">Edit</button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${escapeHtml(customer.id)}">Hapus</button>
+                                </td>
+                            </tr>`).join("")
+                        : '<tr><td colspan="5" class="text-center text-body-secondary">Pelanggan tidak ditemukan.</td></tr>';
+                    document.getElementById("totalPelanggan").textContent = customers.length;
+                }
+
+                function showDetails(title, fields) {
+                    document.getElementById("detailModalTitle").textContent = title;
+                    const body = document.getElementById("detailModalBody");
+                    body.replaceChildren();
+                    const list = document.createElement("dl");
+                    list.className = "row mb-0";
+                    fields.forEach(([label, value]) => {
+                        const term = document.createElement("dt");
+                        term.className = "col-sm-4";
+                        term.textContent = label;
+                        const description = document.createElement("dd");
+                        description.className = "col-sm-8";
+                        description.textContent = value || "-";
+                        list.append(term, description);
+                    });
+                    body.appendChild(list);
+                    detailModal.show();
+                }
+
+                function resetProductForm() {
+                    productForm.reset();
+                    document.getElementById("productId").value = "";
+                    document.getElementById("productSubmit").textContent = "Tambah Produk";
+                    document.getElementById("productCancelEdit").classList.add("d-none");
+                }
+
+                function resetCustomerForm() {
+                    customerForm.reset();
+                    document.getElementById("customerId").value = "";
+                    document.getElementById("customerSubmit").textContent = "Tambah Pelanggan";
+                    document.getElementById("customerCancelEdit").classList.add("d-none");
+                }
+
+                function newId(prefix) {
+                    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+                }
+
+                function handleProductAction(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const product = products.find((item) => item.id === button.dataset.id);
+                    if (!product) return;
+
+                    if (button.dataset.action === "detail") {
+                        showDetails("Detail Produk", [
+                            ["Nama", product.name], ["Kategori", product.category],
+                            ["Harga", formatRupiah(product.price)], ["Stok", String(product.stock)],
+                            ["Deskripsi", product.description]
+                        ]);
+                    } else if (button.dataset.action === "edit") {
+                        document.getElementById("productId").value = product.id;
+                        document.getElementById("productName").value = product.name;
+                        document.getElementById("productCategory").value = product.category;
+                        document.getElementById("productPrice").value = product.price;
+                        document.getElementById("productStock").value = product.stock;
+                        document.getElementById("productDescription").value = product.description || "";
+                        document.getElementById("productSubmit").textContent = "Simpan Perubahan";
+                        document.getElementById("productCancelEdit").classList.remove("d-none");
+                        productForm.scrollIntoView({ behavior: "smooth", block: "center" });
+                    } else if (button.dataset.action === "delete"
+                        && window.confirm(`Hapus produk "${product.name}"?`)) {
+                        products = products.filter((item) => item.id !== product.id);
+                        if (document.getElementById("productId").value === product.id) resetProductForm();
+                        saveData();
+                        renderProducts();
+                        showNotice("Produk berhasil dihapus.");
+                    }
+                }
+
+                function handleCustomerAction(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const customer = customers.find((item) => item.id === button.dataset.id);
+                    if (!customer) return;
+
+                    if (button.dataset.action === "detail") {
+                        showDetails("Detail Pelanggan", [
+                            ["Nama", customer.name], ["Email", customer.email],
+                            ["Telepon", customer.phone], ["Alamat", customer.address]
+                        ]);
+                    } else if (button.dataset.action === "edit") {
+                        document.getElementById("customerId").value = customer.id;
+                        document.getElementById("customerName").value = customer.name;
+                        document.getElementById("customerEmail").value = customer.email;
+                        document.getElementById("customerPhone").value = customer.phone;
+                        document.getElementById("customerAddress").value = customer.address;
+                        document.getElementById("customerSubmit").textContent = "Simpan Perubahan";
+                        document.getElementById("customerCancelEdit").classList.remove("d-none");
+                        customerForm.scrollIntoView({ behavior: "smooth", block: "center" });
+                    } else if (button.dataset.action === "delete"
+                        && window.confirm(`Hapus pelanggan "${customer.name}"?`)) {
+                        customers = customers.filter((item) => item.id !== customer.id);
+                        if (document.getElementById("customerId").value === customer.id) resetCustomerForm();
+                        saveData();
+                        renderCustomers();
+                        showNotice("Pelanggan berhasil dihapus.");
+                    }
+                }
+
+                productForm.addEventListener("submit", (event) => {
+                    event.preventDefault();
+                    if (!productForm.reportValidity()) return;
+                    const id = document.getElementById("productId").value;
+                    const product = {
+                        id: id || newId("product"),
+                        name: document.getElementById("productName").value.trim(),
+                        category: document.getElementById("productCategory").value,
+                        price: Number(document.getElementById("productPrice").value),
+                        stock: Number(document.getElementById("productStock").value),
+                        description: document.getElementById("productDescription").value.trim()
+                    };
+                    if (!product.name || !Number.isFinite(product.price) || product.price < 1
+                        || !Number.isInteger(product.stock) || product.stock < 0) {
+                        showNotice("Periksa kembali nama, harga, dan stok produk.", "danger");
+                        return;
+                    }
+                    if (id) {
+                        products = products.map((item) => item.id === id ? product : item);
+                    } else {
+                        products.push(product);
+                    }
+                    saveData();
+                    renderProducts();
+                    resetProductForm();
+                    showNotice(id ? "Produk berhasil diperbarui." : "Produk berhasil ditambahkan.");
+                });
+
+                customerForm.addEventListener("submit", (event) => {
+                    event.preventDefault();
+                    if (!customerForm.reportValidity()) return;
+                    const id = document.getElementById("customerId").value;
+                    const customer = {
+                        id: id || newId("customer"),
+                        name: document.getElementById("customerName").value.trim(),
+                        email: document.getElementById("customerEmail").value.trim(),
+                        phone: document.getElementById("customerPhone").value.trim(),
+                        address: document.getElementById("customerAddress").value.trim()
+                    };
+                    if (!customer.name || !customer.address) {
+                        showNotice("Nama dan alamat pelanggan wajib diisi.", "danger");
+                        return;
+                    }
+                    if (id) {
+                        customers = customers.map((item) => item.id === id ? customer : item);
+                    } else {
+                        customers.push(customer);
+                    }
+                    saveData();
+                    renderCustomers();
+                    resetCustomerForm();
+                    showNotice(id ? "Pelanggan berhasil diperbarui." : "Pelanggan berhasil ditambahkan.");
+                });
+
+                document.getElementById("productRows").addEventListener("click", handleProductAction);
+                document.getElementById("customerRows").addEventListener("click", handleCustomerAction);
+                document.getElementById("productSearch").addEventListener("input", renderProducts);
+                document.getElementById("customerSearch").addEventListener("input", renderCustomers);
+                document.getElementById("productCancelEdit").addEventListener("click", resetProductForm);
+                document.getElementById("customerCancelEdit").addEventListener("click", resetCustomerForm);
+                document.getElementById("globalSearchForm").addEventListener("submit", (event) => {
+                    event.preventDefault();
+                    const query = document.getElementById("globalSearch").value;
+                    document.getElementById("productSearch").value = query;
+                    document.getElementById("customerSearch").value = query;
+                    renderProducts();
+                    renderCustomers();
+                    document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
+                    showNotice(`Hasil pencarian untuk "${query.trim() || "semua data"}".`, "info");
+                });
+
+                document.addEventListener("click", (event) => {
+                    const featuredButton = event.target.closest("[data-featured-product]");
+                    if (featuredButton) {
+                        showDetails("Detail Produk", [
+                            ["Nama", featuredButton.dataset.featuredProduct],
+                            ["Kategori", featuredButton.dataset.featuredCategory],
+                            ["Informasi", "Kunjungi bagian Data Produk untuk mengelola stok dan harga."]
+                        ]);
+                        return;
+                    }
+                    const transactionButton = event.target.closest("[data-transaction-detail]");
+                    if (transactionButton) {
+                        showDetails("Detail Transaksi", [
+                            ["ID Transaksi", transactionButton.dataset.id],
+                            ["Pelanggan", transactionButton.dataset.customer],
+                            ["Tanggal", transactionButton.dataset.date],
+                            ["Total", formatRupiah(Number(transactionButton.dataset.total))],
+                            ["Status", transactionButton.dataset.status]
+                        ]);
+                    }
+                });
+
+                loadData();
+                renderProducts();
+                renderCustomers();
+            })();
+        </script>
+    </body>
+</html>
